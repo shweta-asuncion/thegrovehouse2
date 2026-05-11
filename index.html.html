@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grove House — Michigan's Community for Professional Mothers</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ivory:        #FAF7F2;
+    --butter:       #F0E6A2;
+    --butter-deep:  #E0CF6A;
+    --wood:         #B8956A;
+    --wood-deep:    #8B6645;
+    --forest:       #2C4A3E;
+    --forest-deep:  #1A2E27;
+    --moss:         #5C7A6B;
+    --sage:         #94B0A0;
+    --charcoal:     #2A2A2A;
+    --mid:          #8A8880;
+    --light:        #EDEAE2;
+    --white:        #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ivory);
+    font-family: 'Jost', sans-serif;
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ─── UTILITIES ─── */
+  .eyebrow {
+    font-size: 0.67rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--wood);
+    font-weight: 500;
+  }
+
+  .eyebrow-line::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--wood);
+    vertical-align: middle;
+    margin-right: 0.75rem;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(250,247,242,0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.3s;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+  }
+
+  .nav-mark {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .nav-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--forest-deep);
+    letter-spacing: 0.1em;
+  }
+
+  .nav-sub {
+    font-size: 0.56rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--wood);
+    margin-top: 0.15rem;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.73rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    opacity: 0.65;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  .nav-join {
+    background: var(--forest);
+    color: var(--ivory) !important;
+    opacity: 1 !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-join:hover { background: var(--forest-deep) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  /* Soft radial background */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 60%, rgba(240,230,162,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 30%, rgba(148,176,160,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(184,149,106,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Organic blob shapes */
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(60px);
+    opacity: 0.25;
+  }
+
+  .blob-1 {
+    width: 500px; height: 500px;
+    background: var(--butter);
+    top: -100px; left: -100px;
+  }
+
+  .blob-2 {
+    width: 400px; height: 400px;
+    background: var(--sage);
+    bottom: -80px; right: -80px;
+    opacity: 0.15;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(44,74,62,0.07);
+    border: 1px solid rgba(44,74,62,0.12);
+    padding: 0.4rem 1.1rem;
+    border-radius: 100px;
+    font-size: 0.67rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--forest);
+    font-weight: 500;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .hero-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    font-weight: 300;
+    color: var(--forest-deep);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.7s ease 0.1s forwards;
+    opacity: 0;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--wood);
+  }
+
+  .hero-title-line2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--forest-deep);
+    line-height: 1.05;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s ease 0.15s forwards;
+    opacity: 0;
+  }
+
+  .hero-sub {
+    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+    color: var(--mid);
+    line-height: 1.85;
+    font-weight: 300;
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    animation: fadeUp 0.7s ease 0.25s forwards;
+    opacity: 0;
+  }
+
+  /* Email capture */
+  .hero-form {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 480px;
+    margin: 0 auto 1.5rem;
+    animation: fadeUp 0.7s ease 0.35s forwards;
+    opacity: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.9rem 1.4rem;
+    border: 1.5px solid var(--light);
+    border-radius: 100px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .hero-input:focus { border-color: var(--forest); }
+  .hero-input::placeholder { color: var(--mid); }
+
+  .hero-btn {
+    background: var(--forest);
+    color: var(--ivory);
+    padding: 0.9rem 1.8rem;
+    border-radius: 100px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .hero-btn:hover { background: var(--forest-deep); transform: translateY(-1px); }
+
+  .hero-note {
+    font-size: 0.72rem;
+    color: var(--mid);
+    font-weight: 300;
+    animation: fadeUp 0.7s ease 0.45s forwards;
+    opacity: 0;
+  }
+
+  /* Floating members strip */
+  .hero-social-proof {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 3.5rem;
+    animation: fadeUp 0.7s ease 0.55s forwards;
+    opacity: 0;
+  }
+
+  .member-avatars {
+    display: flex;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--ivory);
+    margin-left: -8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ivory);
+  }
+
+  .avatar:first-child { margin-left: 0; }
+
+  .proof-text {
+    font-size: 0.78rem;
+    color: var(--mid);
+    font-weight: 300;
+  }
+
+  .proof-text strong {
+    color: var(--forest);
+    font-weight: 500;
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeUp 0.7s ease 0.7s forwards;
+    opacity: 0;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--wood), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .scroll-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* ─── WHY ─── */
+  .why {
+    padding: 7rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .why-left {
+    position: sticky;
+    top: 120px;
+  }
+
+  .why-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--forest-deep);
+    line-height: 1.15;
+    margin-top: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .why-title em { font-style: italic; color: var(--wood); }
+
+  .why-body {
+    font-size: 0.88rem;
+    color: var(--mid);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .why-stat {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {}
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 0.2rem;
+  }
+
+  .why-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .why-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1.5px solid var(--light);
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    transition: all 0.25s;
+    cursor: default;
+  }
+
+  .why-card:hover {
+    border-color: var(--butter-deep);
+    transform: translateX(4px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  }
+
+  .why-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--ivory);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    border: 1px solid var(--light);
+  }
+
+  .why-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--forest-deep);
+    margin-bottom: 0.4rem;
+  }
+
+  .why-card-desc {
+    font-size: 0.8rem;
+    color: var(--mid);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ─── EVENTS ─── */
+  .events {
+    background: var(--forest-deep);
+    padding: 7rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .events::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(240,230,162,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .events::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    right: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(148,176,160,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .events-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3.5rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .events-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--ivory);
+    line-height: 1.1;
+    margin-top: 0.75rem;
+  }
+
+  .events-title em { font-style: italic; color: var(--butter); }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .event-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(250,247,242,0.04);
+    border: 1px solid rgba(250,247,242,0.1);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .event-card:hover {
+    background: rgba(250,247,242,0.08);
+    border-color: rgba(240,230,162,0.3);
+    transform: translateY(-3px);
+  }
+
+  .event-card-featured {
+    background: var(--butter);
+    border-color: var(--butter);
+  }
+
+  .event-card-featured:hover {
+    background: var(--butter-deep);
+    border-color: var(--butter-deep);
+    transform: translateY(-3px);
+  }
+
+  .event-header {
+    padding: 1.75rem 1.75rem 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .event-date-block {
+    text-align: center;
+    background: rgba(44,74,62,0.15);
+    border-radius: 12px;
+    padding: 0.6rem 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .event-card-featured .event-date-block {
+    background: rgba(44,74,62,0.12);
+  }
+
+  .event-month {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  .event-card-featured .event-month { color: var(--moss); }
+
+  .event-day {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--ivory);
+    line-height: 1;
+  }
+
+  .event-card-featured .event-day { color: var(--forest-deep); }
+
+  .event-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .tag-free {
+    background: rgba(148,176,160,0.2);
+    color: var(--sage);
+    border: 1px solid rgba(148,176,160,0.3);
+  }
+
+  .tag-members {
+    background: rgba(184,149,106,0.2);
+    color: var(--wood);
+    border: 1px solid rgba(184,149,106,0.3);
+  }
+
+  .tag-ticketed {
+    background: rgba(44,74,62,0.15);
+    color: var(--forest-deep);
+    border: 1px solid rgba(44,74,62,0.2);
+  }
+
+  .event-body { padding: 1.25rem 1.75rem 1.75rem; }
+
+  .event-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--ivory);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .event-card-featured .event-title { color: var(--forest-deep); }
+
+  .event-desc {
+    font-size: 0.78rem;
+    color: rgba(250,247,242,0.55);
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+
+  .event-card-featured .event-desc { color: rgba(26,46,39,0.65); }
+
+  .event-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .event-meta {
+    font-size: 0.72rem;
+    color: rgba(250,247,242,0.4);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .event-card-featured .event-meta { color: rgba(26,46,39,0.45); }
+
+  .event-rsvp {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--butter);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: gap 0.2s;
+  }
+
+  .event-card-featured .event-rsvp { color: var(--forest); }
+  .event-rsvp:hover { gap: 0.6rem; }
+
+  /* ─── COMMUNITY ─── */
+  .community {
+    padding: 7rem 4rem;
+  }
+
+  .community-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .community-visual {
+    position: relative;
+  }
+
+  /* Stacked conversation cards */
+  .chat-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .chat-bubble {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--light);
+    position: relative;
+    max-width: 85%;
+    transition: transform 0.3s;
+  }
+
+  .chat-bubble:hover { transform: translateX(4px); }
+
+  .chat-bubble.right {
+    align-self: flex-end;
+    background: var(--forest);
+    border-color: var(--forest);
+  }
+
+  .chat-bubble.highlight {
+    background: var(--butter);
+    border-color: var(--butter-deep);
+    max-width: 100%;
+  }
+
+  .chat-author {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--wood);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .chat-bubble.right .chat-author { color: var(--sage); }
+  .chat-bubble.highlight .chat-author { color: var(--moss); }
+
+  .chat-text {
+    font-size: 0.85rem;
+    color: var(--charcoal);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .chat-bubble.right .chat-text { color: rgba(250,247,242,0.85); }
+  .chat-bubble.highlight .chat-text { color: var(--forest-deep); font-weight: 400; }
+
+  .chat-time {
+    font-size: 0.62rem;
+    color: var(--mid);
+    text-align: right;
+    margin-top: 0.5rem;
+  }
+
+  .chat-bubble.right .chat-time { color: rgba(148,176,160,0.7); }
+
+  .community-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--forest-deep);
+    line-height: 1.15;
+    margin-top: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .community-title em { font-style: italic; color: var(--wood); }
+
+  .community-body {
+    font-size: 0.88rem;
+    color: var(--mid);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .community-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .pillar-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--light);
+  }
+
+  .pillar-icon { font-size: 1.2rem; }
+
+  .pillar-label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--forest-deep);
+  }
+
+  .pillar-desc {
+    font-size: 0.75rem;
+    color: var(--mid);
+    margin-top: 0.1rem;
+  }
+
+  /* ─── JOIN / EMAIL SECTION ─── */
+  .join {
+    background: var(--butter);
+    padding: 7rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .join::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,255,255,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .join-content {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .join-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--forest-deep);
+    line-height: 1.1;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .join-title em { font-style: italic; }
+
+  .join-sub {
+    font-size: 0.9rem;
+    color: var(--forest);
+    opacity: 0.7;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .join-form {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 460px;
+    margin: 0 auto 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .join-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.9rem 1.4rem;
+    border: 1.5px solid rgba(44,74,62,0.2);
+    border-radius: 100px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    background: rgba(255,255,255,0.7);
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .join-input:focus { border-color: var(--forest); background: white; }
+  .join-input::placeholder { color: var(--mid); }
+
+  .join-btn {
+    background: var(--forest-deep);
+    color: var(--ivory);
+    padding: 0.9rem 1.8rem;
+    border-radius: 100px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .join-btn:hover { background: var(--forest); transform: translateY(-1px); }
+
+  .join-note {
+    font-size: 0.72rem;
+    color: var(--forest);
+    opacity: 0.5;
+    font-weight: 300;
+  }
+
+  /* ─── TOPICS ─── */
+  .topics {
+    padding: 7rem 4rem;
+    background: var(--ivory);
+  }
+
+  .topics-header {
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto 4rem;
+  }
+
+  .topics-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--forest-deep);
+    line-height: 1.15;
+    margin-top: 0.75rem;
+  }
+
+  .topics-title em { font-style: italic; color: var(--wood); }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .topic-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 2rem;
+    border: 1.5px solid var(--light);
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .topic-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--light);
+    transition: background 0.25s;
+  }
+
+  .topic-card:hover { border-color: var(--butter-deep); transform: translateY(-3px); box-shadow: 0 10px 36px rgba(0,0,0,0.07); }
+  .topic-card:hover::before { background: var(--butter-deep); }
+
+  .topic-icon { font-size: 1.75rem; margin-bottom: 1rem; }
+
+  .topic-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--forest-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .topic-desc {
+    font-size: 0.78rem;
+    color: var(--mid);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .topic-count {
+    margin-top: 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--wood);
+    font-weight: 500;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials {
+    padding: 7rem 4rem;
+    background: var(--forest);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonials::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30rem;
+    color: rgba(250,247,242,0.03);
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+  }
+
+  .testimonials-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--ivory);
+    line-height: 1.1;
+    margin-top: 0.75rem;
+  }
+
+  .testimonials-title em { font-style: italic; color: var(--butter); }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  .testimonial-card {
+    background: rgba(250,247,242,0.05);
+    border: 1px solid rgba(250,247,242,0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.25s;
+  }
+
+  .testimonial-card:hover {
+    background: rgba(250,247,242,0.08);
+    border-color: rgba(240,230,162,0.25);
+  }
+
+  .testimonial-stars {
+    color: var(--butter);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(250,247,242,0.85);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .author-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ivory);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(250,247,242,0.8);
+  }
+
+  .author-role {
+    font-size: 0.7rem;
+    color: rgba(250,247,242,0.4);
+    margin-top: 0.1rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--forest-deep);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    border-top: 1px solid rgba(250,247,242,0.06);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 300;
+    color: var(--ivory);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+
+  .footer-logo em { font-style: italic; color: var(--butter); }
+
+  .footer-tagline {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: rgba(250,247,242,0.35);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .fsocial {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(250,247,242,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    color: rgba(250,247,242,0.45);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .fsocial:hover { border-color: var(--butter); color: var(--butter); }
+
+  .footer-heading {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--wood);
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-list a {
+    font-size: 0.78rem;
+    color: rgba(250,247,242,0.45);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+
+  .footer-list a:hover { color: var(--butter); }
+
+  .footer-bar {
+    background: var(--forest-deep);
+    border-top: 1px solid rgba(250,247,242,0.05);
+    padding: 1.25rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-bar span {
+    font-size: 0.68rem;
+    color: rgba(250,247,242,0.25);
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 960px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .why { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+    .why-left { position: static; }
+    .events { padding: 4rem 2rem; }
+    .events-grid { grid-template-columns: 1fr; }
+    .community { padding: 4rem 2rem; }
+    .community-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .join { padding: 4rem 2rem; }
+    .topics { padding: 4rem 2rem; }
+    .topic-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials { padding: 4rem 2rem; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; padding: 3rem 2rem; gap: 2rem; }
+    .footer-bar { padding: 1rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .hero { padding: 6rem 1.5rem 4rem; }
+  }
+
+  @media (max-width: 600px) {
+    .topic-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <svg class="nav-mark" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="19" cy="19" r="18" stroke="#2C4A3E" stroke-width="1.25" fill="none"/>
+      <path d="M7 26 L10 18 L13 26Z" fill="#94B0A0" opacity="0.65"/>
+      <path d="M25 26 L28 18 L31 26Z" fill="#94B0A0" opacity="0.65"/>
+      <path d="M9 26 L12 17 L15 26Z" fill="#5C7A6B" opacity="0.45"/>
+      <path d="M23 26 L26 17 L29 26Z" fill="#5C7A6B" opacity="0.45"/>
+      <path d="M13 26 L13 20 L19 14.5 L25 20 L25 26Z" fill="#2C4A3E"/>
+      <path d="M11 21 L19 13.5 L27 21" stroke="#B8956A" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+      <rect x="17" y="21" width="4" height="5" rx="2" fill="#B8956A"/>
+      <line x1="5" y1="26" x2="33" y2="26" stroke="#2C4A3E" stroke-width="0.75" opacity="0.25"/>
+    </svg>
+    <div class="nav-text">
+      <span class="nav-name">The Grove House</span>
+      <span class="nav-sub">Michigan Community</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#events">Events</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#join" class="nav-join">Join Free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-dot"></span>
+      Michigan's Community for Professional Mothers
+    </div>
+    <h1 class="hero-title">A place where she</h1>
+    <div class="hero-title-line2">belongs completely.</div>
+    <p class="hero-sub">The Grove House is a free community for professional mothers in Michigan — honest conversations, real connection, and events designed around your actual life.</p>
+    <div class="hero-form">
+      <input class="hero-input" type="email" placeholder="Your email address">
+      <button class="hero-btn">Join the Community</button>
+    </div>
+    <div class="hero-note">Free to join. No spam. Just real women doing real things.</div>
+    <div class="hero-social-proof">
+      <div class="member-avatars">
+        <div class="avatar" style="background:#2C4A3E;">SM</div>
+        <div class="avatar" style="background:#5C7A6B;">JK</div>
+        <div class="avatar" style="background:#B8956A;">AR</div>
+        <div class="avatar" style="background:#94B0A0; color: var(--forest);">LM</div>
+        <div class="avatar" style="background:#1A2E27;">TP</div>
+      </div>
+      <div class="proof-text"><strong>247 Michigan mothers</strong> already inside</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Explore</span>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="why-left">
+    <div class="eyebrow eyebrow-line">Why The Grove House</div>
+    <h2 class="why-title">She needed a community that <em>actually gets it.</em></h2>
+    <p class="why-body">Most professional networks feel like LinkedIn with better lighting. Most mom groups don't understand why her career matters to her identity. The Grove House exists in the space between — where both are true and neither has to be explained.</p>
+    <div class="why-stat">
+      <div class="stat-item">
+        <div class="stat-num">247</div>
+        <div class="stat-label">Members</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Events This Year</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Michigan Cities</div>
+      </div>
+    </div>
+  </div>
+  <div class="why-right">
+    <div class="why-card">
+      <div class="why-card-icon">🚫</div>
+      <div>
+        <div class="why-card-title">No performing allowed</div>
+        <div class="why-card-desc">This isn't a place to curate your highlight reel. Real conversations about real challenges — career gaps, childcare, the mental load, negotiating flex work, all of it.</div>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🤝</div>
+      <div>
+        <div class="why-card-title">Professional women who get it</div>
+        <div class="why-card-desc">Doctors, lawyers, engineers, founders, executives — all of them mothers, all of them navigating the same impossible balance. Your people are here.</div>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">📍</div>
+      <div>
+        <div class="why-card-title">Michigan-rooted, always</div>
+        <div class="why-card-desc">In-person events in Detroit, Ann Arbor, Grand Rapids, and Lansing. Local referrals, local support, local sisterhood. Online AND in real life.</div>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🌿</div>
+      <div>
+        <div class="why-card-title">Building toward something more</div>
+        <div class="why-card-desc">The community is the first chapter. A premium Michigan farmland retreat — where she can come with or without her kids — is on the horizon. You're founding members of something real.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <div class="events-header">
+    <div>
+      <div class="eyebrow" style="color:var(--sage);">Upcoming Events</div>
+      <h2 class="events-title">At times that <em>actually work</em> for her.</h2>
+    </div>
+    <a href="#join" style="background:rgba(250,247,242,0.1); border:1px solid rgba(250,247,242,0.2); color:rgba(250,247,242,0.75); padding:0.65rem 1.4rem; border-radius:100px; font-size:0.73rem; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:all 0.2s;" onmouseover="this.style.background='rgba(250,247,242,0.15)'" onmouseout="this.style.background='rgba(250,247,242,0.1)'">View All Events</a>
+  </div>
+  <div class="events-grid">
+
+    <!-- Featured event -->
+    <div class="event-card event-card-featured">
+      <div class="event-header">
+        <div class="event-date-block">
+          <div class="event-month">Jun</div>
+          <div class="event-day">14</div>
+        </div>
+        <div class="event-tag tag-free">Free Event</div>
+      </div>
+      <div class="event-body">
+        <div class="event-title">Real Talk: The Mental Load — Detroit</div>
+        <div class="event-desc">An honest conversation about the invisible work professional mothers carry. No solutions required. Just women who understand, over good coffee at a beautiful Detroit venue.</div>
+        <div class="event-footer">
+          <div class="event-meta">📍 Detroit · 10am–12pm · Kids welcome</div>
+          <a href="#join" class="event-rsvp">RSVP →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-header">
+        <div class="event-date-block">
+          <div class="event-month">Jun</div>
+          <div class="event-day">21</div>
+        </div>
+        <div class="event-tag tag-members">Members</div>
+      </div>
+      <div class="event-body">
+        <div class="event-title">Virtual Coffee & Connect</div>
+        <div class="event-desc">Monthly members-only virtual gathering. 45 minutes, real conversations, no agenda except connection.</div>
+        <div class="event-footer">
+          <div class="event-meta">☕ Virtual · 8–8:45am</div>
+          <a href="#join" class="event-rsvp">Join →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-header">
+        <div class="event-date-block">
+          <div class="event-month">Jul</div>
+          <div class="event-day">12</div>
+        </div>
+        <div class="event-tag tag-ticketed">$45 Ticket</div>
+      </div>
+      <div class="event-body">
+        <div class="event-title">Negotiate Like You Mean It — Ann Arbor</div>
+        <div class="event-desc">A practical workshop on salary negotiation and asking for flex work. Led by a Michigan attorney and HR executive who are also mothers.</div>
+        <div class="event-footer">
+          <div class="event-meta">📍 Ann Arbor · 6–8:30pm</div>
+          <a href="#join" class="event-rsvp">Book →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-header">
+        <div class="event-date-block">
+          <div class="event-month">Jul</div>
+          <div class="event-day">26</div>
+        </div>
+        <div class="event-tag tag-free">Free Event</div>
+      </div>
+      <div class="event-body">
+        <div class="event-title">Founders Meetup — Grand Rapids</div>
+        <div class="event-desc">For the professional mothers who are also building something. Share what you're working on. No pitch decks. Just founders.</div>
+        <div class="event-footer">
+          <div class="event-meta">📍 Grand Rapids · 5:30–7:30pm</div>
+          <a href="#join" class="event-rsvp">RSVP →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-header">
+        <div class="event-date-block">
+          <div class="event-month">Aug</div>
+          <div class="event-day">9</div>
+        </div>
+        <div class="event-tag tag-ticketed">$75 Ticket</div>
+      </div>
+      <div class="event-body">
+        <div class="event-title">Summer Farm Dinner — Michigan</div>
+        <div class="event-desc">Our first outdoor farm-to-table dinner. A preview of what The Grove House retreat will feel like. 40 women. Michigan sunset. Kids welcome.</div>
+        <div class="event-footer">
+          <div class="event-meta">🌿 Farm Location TBD · 5–9pm</div>
+          <a href="#join" class="event-rsvp">Book →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community" id="community">
+  <div class="community-inner">
+    <div class="community-visual">
+      <div class="chat-stack">
+        <div class="chat-bubble highlight">
+          <div class="chat-author">Grove House Community</div>
+          <div class="chat-text">"Does anyone else feel guilty for wanting time away from their kids AND their job at the same time?" — this question got 94 responses in 2 hours.</div>
+          <div class="chat-time">Today at 9:14am · 94 replies</div>
+        </div>
+        <div class="chat-bubble">
+          <div class="chat-author">Sarah M. · Detroit</div>
+          <div class="chat-text">Asked for the flex schedule I've been wanting for 2 years. Got it. The thread in here last month gave me the exact script. 🌿</div>
+          <div class="chat-time">Yesterday · 47 👏</div>
+        </div>
+        <div class="chat-bubble right">
+          <div class="chat-author">Jasmine K. · Ann Arbor</div>
+          <div class="chat-text">Can anyone recommend a pediatric dentist in A2 who actually runs on time? Also, hello, I'm new here and already feel like I found my people.</div>
+          <div class="chat-time">2 days ago · 23 replies</div>
+        </div>
+        <div class="chat-bubble">
+          <div class="chat-author">Amara R. · Grand Rapids</div>
+          <div class="chat-text">The farm dinner last month was the first time I've had an uninterrupted conversation with other women in… I don't even know how long. Already signed up for the next one.</div>
+          <div class="chat-time">3 days ago · 61 💛</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow eyebrow-line">The Community</div>
+      <h2 class="community-title">Where she says the things she <em>can't say anywhere else.</em></h2>
+      <p class="community-body">The Grove House community is built around three commitments: no performing, no selling, and no pretending this is easy. What you'll find is a group of remarkable Michigan women being remarkably honest.</p>
+      <div class="community-pillars">
+        <div class="pillar-row">
+          <div class="pillar-icon">💬</div>
+          <div>
+            <div class="pillar-label">Honest Conversations</div>
+            <div class="pillar-desc">Weekly prompts, real talk threads, and a no-highlight-reel policy</div>
+          </div>
+        </div>
+        <div class="pillar-row">
+          <div class="pillar-icon">🔗</div>
+          <div>
+            <div class="pillar-label">Real Connections</div>
+            <div class="pillar-desc">Member introductions, mentorship matching, and local chapters</div>
+          </div>
+        </div>
+        <div class="pillar-row">
+          <div class="pillar-icon">📚</div>
+          <div>
+            <div class="pillar-label">Shared Resources</div>
+            <div class="pillar-desc">Job board, service recommendations, scripts, templates, and tools</div>
+          </div>
+        </div>
+      </div>
+      <a href="#join" class="hero-btn" style="display:inline-block; text-decoration:none;">Join the Community Free →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="topics" id="topics">
+  <div class="topics-header">
+    <div class="eyebrow">What We Talk About</div>
+    <h2 class="topics-title">Everything she's thinking about but <em>not saying out loud.</em></h2>
+  </div>
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="topic-icon">💼</div>
+      <div class="topic-title">Career & Ambition</div>
+      <div class="topic-desc">Promotions, pivots, re-entry, negotiation, flex work, and the audacity to still want more.</div>
+      <div class="topic-count">↗ Most active topic</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🧠</div>
+      <div class="topic-title">The Mental Load</div>
+      <div class="topic-desc">The invisible work. The cognitive labor. The list that never ends. Named, validated, and shared here.</div>
+      <div class="topic-count">↗ 312 conversations</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">👶</div>
+      <div class="topic-title">Childcare & Schools</div>
+      <div class="topic-desc">Michigan recommendations, waitlist strategies, school decisions, and backup plans for backup plans.</div>
+      <div class="topic-count">↗ 198 conversations</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">💰</div>
+      <div class="topic-title">Money & Finances</div>
+      <div class="topic-desc">Salary transparency, maternity leave negotiations, financial planning, and what she's actually worth.</div>
+      <div class="topic-count">↗ 156 conversations</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🌿</div>
+      <div class="topic-title">Rest & Restoration</div>
+      <div class="topic-desc">Because rest is not a reward. Making space for it, protecting it, and not feeling guilty about it.</div>
+      <div class="topic-count">↗ 143 conversations</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🤝</div>
+      <div class="topic-title">Relationships</div>
+      <div class="topic-desc">Partnerships, friendships, the people who show up, and the ones who don't. Honest and supported.</div>
+      <div class="topic-count">↗ 127 conversations</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header">
+    <div class="eyebrow" style="color:var(--sage);">What Members Say</div>
+    <h2 class="testimonials-title">She said it <em>better than we ever could.</em></h2>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">✦ ✦ ✦ ✦ ✦</div>
+      <div class="testimonial-quote">"I've been in professional networks for 15 years. This is the first one where I've cried — in the best possible way."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#2C4A3E;">SM</div>
+        <div>
+          <div class="author-name">Sarah M.</div>
+          <div class="author-role">Marketing Director · Detroit</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">✦ ✦ ✦ ✦ ✦</div>
+      <div class="testimonial-quote">"I got a $22K raise using the negotiation script someone shared in the community. I could not make this up."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#B8956A;">JK</div>
+        <div>
+          <div class="author-name">Jasmine K.</div>
+          <div class="author-role">Healthcare Executive · Ann Arbor</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">✦ ✦ ✦ ✦ ✦</div>
+      <div class="testimonial-quote">"The farm dinner was my first night out — without my laptop — in eight months. I came home a different person."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#5C7A6B;">AR</div>
+        <div>
+          <div class="author-name">Amara R.</div>
+          <div class="author-role">Attorney & Founder · Grand Rapids</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="join-content">
+    <div class="eyebrow">Join The Grove House</div>
+    <h2 class="join-title">Your people are <em>already here.</em></h2>
+    <p class="join-sub">Free to join. No pitch decks, no MLM, no performing. Just Michigan's most remarkable professional mothers being honest with each other.</p>
+    <div class="join-form">
+      <input class="join-input" type="email" placeholder="Your email address">
+      <button class="join-btn">Join Free</button>
+    </div>
+    <div class="join-note">Free forever. Unsubscribe any time. She gives everything — this costs nothing to start.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">The <em>Grove</em> House</div>
+    <div class="footer-tagline">"She gives everything. This is hers."<br>Michigan · Est. 2025</div>
+    <div class="footer-social">
+      <a href="#" class="fsocial">ig</a>
+      <a href="#" class="fsocial">in</a>
+      <a href="#" class="fsocial">fb</a>
+    </div>
+  </div>
+  <div>
+    <div class="footer-heading">Community</div>
+    <ul class="footer-list">
+      <li><a href="#">Join Free</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#">Topics</a></li>
+      <li><a href="#">Member Stories</a></li>
+      <li><a href="#">Newsletter</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-heading">The Grove House</div>
+    <ul class="footer-list">
+      <li><a href="#">Our Story</a></li>
+      <li><a href="#">Michigan Chapters</a></li>
+      <li><a href="#">The Farm Retreat</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bar">
+  <span>© 2025 The Grove House Michigan. All rights reserved.</span>
+  <span>Built for the woman who does it all.</span>
+</div>
+
+</body>
+</html>
